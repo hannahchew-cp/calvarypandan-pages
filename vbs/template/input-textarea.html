@@ -1,9 +1,0 @@
-<div ng-form="form" ng-class="{'has-error': form.name.$invalid && !form.name.$pristine}" class="form-group">
-	<label ng-class="{'hidden-xs': !options.label, 'no-padding-top': !options.paddingTop, 'required': required}" for="{{id}}" class="col-sm-4 control-label no-space">{{options.label||''}}{{required?'*':''}}{{options.label?':':''}}</label>
-	<div class="col-sm-8">
-		<div class="input-group">
-			<span class="input-group-addon"><span class="glyphicon glyphicon-{{options.icon||'pencil'}}"></span></span>
-			<textarea id="{{id}}" name="name" rows="{{options.lines}}" placeholder="{{options.placeholder}}" ng-required="{{options.required}}" ng-disabled="submitted" ng-class="{disabled: submitted}" ng-model="value" msd-elastic="msd-elastic" class="form-control"></textarea>
-		</div>
-	</div>
-</div>
