@@ -1,0 +1,129 @@
+html, body {
+	margin: 0;
+	min-height: 100%;
+}
+
+body {
+	/* needed for the overlay to extend when user scrolls */
+	position: relative;
+}
+
+img {
+	max-width: 100%;
+}
+
+/* overlay styles */
+.app-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+	background-color: rgba(0,0,0,0.5);
+	z-index: 16;
+}
+.app-modal {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	margin-top: -12px; /*half-height*/
+	margin-left: -92px; /*half-width*/
+	text-align: center;
+	z-index: 17; /* 1px higher than overlay layer */
+}
+
+.carousel,.nav,.pagination,.panel-title a{cursor:pointer}
+.full{width:100%}
+.align-right{text-align:right}
+.justify{text-align:justify}
+.compact{padding:0;margin:0}
+.iradio_square-blue{margin-right:3px;margin-bottom:3px}
+.no-space{padding-left:0;padding-right:0;margin-left:0;margin-right:0}
+.no-padding-top{padding-top:0!important}
+.no-bullet{list-style-type:none}
+
+.align-center {
+	text-align: center;
+}
+.invisible {
+	visibility: hidden;
+}
+.visible {
+	visibility: visible;
+}
+.hidden {
+	display: none;
+}
+.uppercase {
+	text-transform: uppercase;
+}
+.small {
+	font-size: .875em;
+}
+.red {
+	color: #f00;
+}
+.note {
+	font-style: italic;
+}
+.clear-top {
+	margin-top: 0.44em;
+}
+.clear-bottom {
+	margin-bottom: 0.44em;
+}
+.clear-both {
+	margin-top: 0.44em;
+	margin-bottom: 0.44em;
+}
+
+ul.inline {
+	padding-left: 1em;
+}
+
+form input.ng-invalid:not(.ng-pristine) {
+	border-color: #e74c3c;
+	background-color: rgba(231, 76, 60, 0.1);
+}
+
+.dialog-bold {
+	color: #2c3e50;
+}
+
+.required {
+	color: red;
+}
+
+/* debug */
+pre {
+	display: inline;
+}
+p.static {
+	padding-top: 0.44em;
+}
+
+@media screen and (max-width:991px) {
+	.form-group>label {
+		padding-left:15px
+	}
+}
+@media print {
+	.no-print, .no-print * {
+		display: none !important;
+	}
+	a[href]:after {
+		content: none !important;
+	}
+	a.print-link {
+		text-decoration: none !important;
+	}
+	html, body { float: none; }
+	#form-container {
+		display: block;
+		break-before: always;
+		break-inside: avoid;
+		page-break-before: always;
+		page-break-inside: avoid;
+	}
+	.panel, #form-container { width: 640px; }
+}

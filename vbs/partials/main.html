@@ -1,0 +1,47 @@
+<div class="col-md-6 no-space">
+	<div class="alert alert-success" ng-show="showSuccess" style="margin-bottom:0">
+		Congratulations, registration is successful!<span ng-show="email.length > 0"> An acknowledgement email is dispatched to <span class="dialog-bold">{{email}}</span>.</span><span ng-show="formId.length > 0"> Please quote reference id <span class="dialog-bold">{{formId}}</span> in any correspondence.</span> You may also print out a copy of this page for your reference.
+	</div>
+	<div class="alert alert-warning" ng-show="showWarning" style="margin-bottom:0">
+		Registration is successful<span ng-show="email.length > 0">, but the acknowledgement email could not be dispatched to <span class="dialog-bold">{{email}}</span></span>. The registrar is aware of this issue, and acknowledgement emails will be sent out at a later time. Meanwhile, <span ng-show="formId.length > 0"> please quote reference id <span class="dialog-bold">{{formId}}</span> in any correspondence (especially if you still have not received the acknowledgement email after a long while - in which case, please contact the <a href="mailto:pandanvbs@gmail.com">camp registrar(s)</a>).</span> You may also print out a copy of this page for your reference. Thank you for your kind understanding in this matter.
+	</div>
+	<div class="alert alert-danger" ng-show="showAlert" style="margin-bottom:0">
+		Sorry, registration has failed! Please try again later, using Internet Explorer (IE) 8 and above, or another web browser, or contact the <a href="mailto:pandanvbs@gmail.com"> registrar</a><span ng-show="formId.length > 0">, quoting reference id <span class="dialog-bold">{{formId}}</span> in any correspondence</span>. Please also include details of the web browser you used, and attach screenshots of the registration form data too, if possible.
+	</div>
+<!--
+	<label><i class="glyphicon glyphicon-time"></i> Time remaining for Online Registration</label><br>
+	<span time-remaining="1590335999" redirect-url="/"></span>
+-->
+	<img class="img-responsive center-block hidden-xs hidden-sm no-print" src="img/poster.jpg">
+	<style type="text/css">
+		a:hover {text-decoration: none;}
+		@media print {#panel-info-resp {display: block !important;}}
+		.help-block {margin-bottom: 0;}
+	</style>
+	<div id="panel-info-resp" class="panel panel-info visible-xs visible-sm" style="margin-bottom:0" ng-include="'partials/panel-info-resp.html'"></div>
+	<div class="panel panel-warning" ng-include="'partials/panel-info-add.html'"></div>
+</div>
+<div class="app-overlay" ng-show="loading"></div>
+<div class="app-modal" ng-show="loading">
+	<img src="img/progress.gif" alt="loading-progress-bar" width="184" height="24" style="width:184px;height:24px;">
+</div>
+<div id="form-container" class="col-md-6 no-space">
+	<div class="panel panel-default">
+		<div class="panel-heading" style="background-color:#f1b83b;"><!--style="color:#fdf8fc;background-color:#ea154f;">-->
+			<h4>Registration form<!--(<span class="no-print">Information sheet</span>)--></h4>
+		</div>
+		<div class="panel-body">
+			<p class="small red note" ng-hide="submitted">* All fields marked in <font color="red">red</font> are required.</p>
+			<div formly-form submitted="submitted" name="form" result="formData" fields="formFields" options="formOptions" ng-submit="submitForm()"></div>
+		</div>
+	</div>
+	<!-- (default|primary|success|info|warning|danger) -->
+	<!-- <div class="panel panel-info">
+		<div class="panel-heading">
+		<h3>dbg</h3>
+		</div>
+		<div class="panel-body">
+			<p>{{formData}}</p>
+		</div>
+	</div> -->
+</div>

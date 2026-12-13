@@ -1,0 +1,13 @@
+<div ng-form="form" style="margin-bottom:{{options.marginBtm}};" ng-class="{'has-error': form.name.$invalid && !form.name.$pristine}" class="form-group">
+	<label ng-hide="submitted" ng-class="{'hidden-xs': !options.label, 'no-padding-top': !options.paddingTop, 'required': required}" for="{{id}}" class="col-sm-4 control-label no-space">{{options.label||''}}{{required?'*':''}}{{options.label?':':''}}</label>
+	<label ng-show="submitted" ng-class="{'hidden-xs': !options.label, 'required': required}" for="{{id}}" class="col-sm-4 control-label no-space">{{options.label||''}}{{required?'*':''}}{{options.label?':':''}}</label>
+	<div class="col-sm-8">
+		<span ng-hide="submitted" ng-if="options.inline" ng-repeat="key in options.values">
+			<input type="radio" ng-class="{'radio-inline': options.inline, disabled: submitted}" id="{{id+'_'+$index}}" name="{{id}}" ng-model="$parent.$parent.value" ng-value="key" ng-disabled="submitted" icheck="icheck"/><span ng-bind-html="key"></span>
+		</span>
+		<div ng-hide="submitted" ng-if="!options.inline" ng-repeat="key in options.values">
+			<input type="radio" ng-class="{'radio-inline': options.inline, disabled: submitted}" id="{{id+'_'+$index}}" name="{{id}}" ng-model="$parent.$parent.value" ng-value="key" ng-disabled="submitted" icheck="icheck"/><span ng-bind-html="key"></span>
+		</div>
+		<p ng-show="submitted" class="form-control-static" ng-bind-html="value"></p>
+	</div>
+</div>

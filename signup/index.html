@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Password required · Calvary Pandan preview</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; background: #f6f8fa; }
+  form { visibility: hidden; width: 100%; max-width: 360px; background: #fff; border: 1px solid #d1d9e0; border-radius: 10px; padding: 28px 24px; }
+  .ready form { visibility: visible; }
+  h1 { font-size: 1.25rem; margin: 0 0 4px; }
+  p { margin: 0 0 18px; color: #59636e; font-size: 0.95rem; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input[type=password] { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #b7c0ca; border-radius: 6px; }
+  input[type=password]:focus { outline: 2px solid #0b5cad; outline-offset: 1px; border-color: #0b5cad; }
+  .remember { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 14px 0 18px; color: #59636e; font-size: 0.92rem; }
+  button { width: 100%; font: inherit; font-weight: 600; padding: 10px; border: 0; border-radius: 6px; background: #1f2328; color: #fff; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: progress; }
+  .error { color: #b42318; margin: 14px 0 0; }
+</style>
+</head>
+<body>
+<noscript><p>This preview needs JavaScript turned on.</p></noscript>
+<form id="lock" autocomplete="on">
+  <h1>Calvary Pandan preview</h1>
+  <p>These draft pages are password protected.</p>
+  <label for="pw">Password</label>
+  <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
+  <label class="remember"><input id="remember" type="checkbox" checked> Remember on this device</label>
+  <button id="go" type="submit">Open</button>
+  <p class="error" id="err" role="alert" hidden>That password didn't work. Try again.</p>
+</form>
+<script>
+(async () => {
+  const D = {"s":"mA/SiQxt2YlFxdMlnFcjnQ==","i":600000,"v":"wPBuiyIudFUEr1GP","c":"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","d":30};
+  const STORE = "cp-preview-key";
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  // document.open() only replaces the page once this lock page has finished
+  // loading; before that it would mix the two pages together.
+  const show = async (html) => {
+    if (document.readyState !== "complete") await new Promise((r) => addEventListener("load", r, { once: true }));
+    document.open(); document.write(html); document.close();
+  };
+  const decrypt = async (key) => new TextDecoder().decode(
+    await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(D.v) }, key, bytes(D.c)));
+
+  // A key remembered from another page of this preview opens the page at once
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || sessionStorage.getItem(STORE) || "null");
+    if (saved && saved.s === D.s && (!saved.x || saved.x > Date.now())) {
+      const key = await crypto.subtle.importKey("raw", bytes(saved.k), "AES-GCM", false, ["decrypt"]);
+      await show(await decrypt(key));
+      return;
+    }
+  } catch (e) {
+    localStorage.removeItem(STORE);
+    sessionStorage.removeItem(STORE);
+  }
+
+  document.documentElement.classList.add("ready");
+  const form = document.getElementById("lock");
+  const go = document.getElementById("go");
+  const err = document.getElementById("err");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    go.disabled = true;
+    go.textContent = "Opening…";
+    err.hidden = true;
+    try {
+      const base = await crypto.subtle.importKey("raw",
+        new TextEncoder().encode(document.getElementById("pw").value), "PBKDF2", false, ["deriveKey"]);
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: bytes(D.s), iterations: D.i, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+      const html = await decrypt(key);
+      const raw = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw", key))));
+      const remember = document.getElementById("remember").checked;
+      const record = JSON.stringify({ s: D.s, k: raw, x: remember ? Date.now() + D.d * 864e5 : 0 });
+      (remember ? localStorage : sessionStorage).setItem(STORE, record);
+      await show(html);
+    } catch (e) {
+      err.hidden = false;
+      go.disabled = false;
+      go.textContent = "Open";
+    }
+  });
+})();
+</script>
+</body>
+</html>

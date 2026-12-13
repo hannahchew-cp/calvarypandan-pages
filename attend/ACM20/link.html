@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Password required · Calvary Pandan preview</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; background: #f6f8fa; }
+  form { visibility: hidden; width: 100%; max-width: 360px; background: #fff; border: 1px solid #d1d9e0; border-radius: 10px; padding: 28px 24px; }
+  .ready form { visibility: visible; }
+  h1 { font-size: 1.25rem; margin: 0 0 4px; }
+  p { margin: 0 0 18px; color: #59636e; font-size: 0.95rem; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input[type=password] { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #b7c0ca; border-radius: 6px; }
+  input[type=password]:focus { outline: 2px solid #0b5cad; outline-offset: 1px; border-color: #0b5cad; }
+  .remember { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 14px 0 18px; color: #59636e; font-size: 0.92rem; }
+  button { width: 100%; font: inherit; font-weight: 600; padding: 10px; border: 0; border-radius: 6px; background: #1f2328; color: #fff; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: progress; }
+  .error { color: #b42318; margin: 14px 0 0; }
+</style>
+</head>
+<body>
+<noscript><p>This preview needs JavaScript turned on.</p></noscript>
+<form id="lock" autocomplete="on">
+  <h1>Calvary Pandan preview</h1>
+  <p>These draft pages are password protected.</p>
+  <label for="pw">Password</label>
+  <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
+  <label class="remember"><input id="remember" type="checkbox" checked> Remember on this device</label>
+  <button id="go" type="submit">Open</button>
+  <p class="error" id="err" role="alert" hidden>That password didn't work. Try again.</p>
+</form>
+<script>
+(async () => {
+  const D = {"s":"mA/SiQxt2YlFxdMlnFcjnQ==","i":600000,"v":"wEwblD0T88nRVziP","c":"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","d":30};
+  const STORE = "cp-preview-key";
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  // document.open() only replaces the page once this lock page has finished
+  // loading; before that it would mix the two pages together.
+  const show = async (html) => {
+    if (document.readyState !== "complete") await new Promise((r) => addEventListener("load", r, { once: true }));
+    document.open(); document.write(html); document.close();
+  };
+  const decrypt = async (key) => new TextDecoder().decode(
+    await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(D.v) }, key, bytes(D.c)));
+
+  // A key remembered from another page of this preview opens the page at once
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || sessionStorage.getItem(STORE) || "null");
+    if (saved && saved.s === D.s && (!saved.x || saved.x > Date.now())) {
+      const key = await crypto.subtle.importKey("raw", bytes(saved.k), "AES-GCM", false, ["decrypt"]);
+      await show(await decrypt(key));
+      return;
+    }
+  } catch (e) {
+    localStorage.removeItem(STORE);
+    sessionStorage.removeItem(STORE);
+  }
+
+  document.documentElement.classList.add("ready");
+  const form = document.getElementById("lock");
+  const go = document.getElementById("go");
+  const err = document.getElementById("err");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    go.disabled = true;
+    go.textContent = "Opening…";
+    err.hidden = true;
+    try {
+      const base = await crypto.subtle.importKey("raw",
+        new TextEncoder().encode(document.getElementById("pw").value), "PBKDF2", false, ["deriveKey"]);
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: bytes(D.s), iterations: D.i, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+      const html = await decrypt(key);
+      const raw = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw", key))));
+      const remember = document.getElementById("remember").checked;
+      const record = JSON.stringify({ s: D.s, k: raw, x: remember ? Date.now() + D.d * 864e5 : 0 });
+      (remember ? localStorage : sessionStorage).setItem(STORE, record);
+      await show(html);
+    } catch (e) {
+      err.hidden = false;
+      go.disabled = false;
+      go.textContent = "Open";
+    }
+  });
+})();
+</script>
+</body>
+</html>

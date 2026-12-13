@@ -1,0 +1,9 @@
+<div ng-form="form" ng-class="{'has-error': form.name.$invalid && !form.name.$pristine}" class="form-group">
+	<label ng-class="{'hidden-xs': !options.label, 'no-padding-top': !options.paddingTop, 'required': required}" for="{{id}}" class="col-sm-4 control-label no-space">{{options.label||''}}{{required?'*':''}}{{options.label?':':''}}</label>
+	<div class="col-sm-8">
+		<div ng-repeat="key in options.values">
+			<!-- @ http://stackoverflow.com/questions/14514461/angularjs-how-to-bind-to-list-of-checkbox-values -->
+			<input id="{{id+'_'+$index}}" type="checkbox" name="{{id}}" ng-value="key" ng-model="value" ng-required="{{options.required}}" ng-disabled="submitted" ng-class="{disabled: submitted}" class="checkbox-inline" icheck="icheck"> {{key}}
+		</div>
+	</div>
+</div>
